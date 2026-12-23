@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1分音感テスト｜何セントの差まで聞き分けられる？</title>
+<meta name="description" content="2つの音を聞いて、高いか低いかを答えるだけ。あなたの耳が何セントの差まで聞き分けられるかを1分で測ります。登録不要・無料。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1分音感テスト｜何セントの差まで聞き分けられる？">
+<meta property="og:description" content="2つの音を聞いて、高いか低いかを答えるだけ。登録不要・無料。">
+<meta property="og:url" content="https://esbflat.github.io/onkan-challenge/">
+<meta property="og:image" content="https://esbflat.github.io/onkan-challenge/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14332d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-1024.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="home" class="view">
+    <p class="day" id="homeDay"></p>
+    <h1>何セントの差まで<br>聞き分けられる？</h1>
+    <svg class="demo" viewBox="0 0 320 60" aria-hidden="true"><path d="M24 42H148"/><path class="b" d="M172 18H296"/></svg>
+    <button class="primary" id="startDaily">きょうの問題に挑戦</button>
+    <p class="note" id="best"></p>
+    <button class="plain" id="startFree">聞き分けの練習</button>
+    <div class="group"><h2>音を合わせる</h2><div class="chips" id="intervals"></div></div>
+    <div class="group"><h2>練習の音域</h2><div class="chips" id="registers"></div></div>
+    <div class="group"><h2>練習の音色</h2><div class="chips" id="timbres"></div></div>
+    <button class="plain" id="toStats">記録</button>
+    <p class="note">イヤホンがおすすめです。音が出ないときは、消音を解除してください。</p>
+    <a class="note" href="privacy.html">プライバシー</a>
+  </section>
+
+  <section id="play" class="view" hidden>
+    <header class="bar"><span id="gap"></span><span id="lives" role="img"></span></header>
+    <ol class="steps" id="steps" aria-hidden="true"></ol>
+    <svg class="stage" id="stage" viewBox="0 0 320 200" aria-hidden="true"><path class="mid" d="M16 100H304"/><path class="t1" id="t1" d="M24 100H148"/><path class="t2" id="t2" d="M172 100H296"/></svg>
+    <p class="say" id="say" role="status" aria-live="polite"></p>
+    <div class="answers">
+      <button id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>高い</button>
+      <button id="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>低い</button>
+    </div>
+    <div class="row two"><button class="plain" id="again">もう一度聞く</button><button class="plain" data-home>やめる</button></div>
+  </section>
+
+  <section id="tune" class="view" hidden>
+    <header class="bar"><span id="tuneName"></span><span id="tuneCount"></span></header>
+    <svg class="dial" id="dial" viewBox="0 0 320 170" aria-hidden="true"><path class="arc" d="M38 90A140 140 0 0 1 282 90"/><path class="zero" d="M160 6V26"/><path class="needle" id="needle" d="M160 150V34"/></svg>
+    <p class="say" id="tuneSay" role="status" aria-live="polite"></p>
+    <div class="slide"><button class="plain" id="finer" aria-label="少し低く">−</button><input type="range" id="slider" min="0" max="1000" step="1" aria-label="音の高さ"><button class="plain" id="coarser" aria-label="少し高く">＋</button></div>
+    <button class="primary" id="decide">ここで決定</button>
+    <p class="note" id="tuneTip"></p>
+    <button class="plain" data-home>やめる</button>
+  </section>
+
+  <section id="result" class="view" hidden>
+    <p class="day" id="resDay"></p>
+    <p class="scoreline"><b id="resScore"></b><small id="resUnit">セント</small></p>
+    <h2 id="resTitle"></h2>
+    <p class="marks" id="resMarks"></p>
+    <p class="lead" id="resNote"></p>
+    <button class="primary" id="share">結果を送る</button>
+    <div class="row two"><button class="plain" id="retry">もう一度</button><button class="plain" data-home>ホームへ</button></div>
+    <p class="note">スピーカーや周りの音で結果は変わります。</p>
+  </section>
+
+  <section id="stats" class="view" hidden>
+    <h1>記録</h1>
+    <dl class="nums"><div><dt>自己ベスト</dt><dd id="statBest"></dd></div><div><dt>連続</dt><dd id="statStreak"></dd></div><div><dt>遊んだ回数</dt><dd id="statPlays"></dd></div></dl>
+    <div id="statFull" class="group"><h2>きょうの問題(30日間)</h2><svg class="chart" id="chart" viewBox="0 0 320 160" role="img" aria-label="30日間の記録。上ほど小さな差を聞き分けています"></svg><p class="note" id="chartEmpty">きょうの問題に挑戦すると、ここに記録が並びます。</p><h2>音を合わせる(自己ベスト)</h2><dl class="list" id="tuneBest"></dl></div>
+    <button class="plain" data-home>ホームへ</button>
+  </section>
+
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
