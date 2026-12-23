@@ -27,8 +27,12 @@
     <p class="note" id="best"></p>
     <button class="plain" id="startFree">聞き分けの練習</button>
     <div class="group"><h2>音を合わせる</h2><div class="chips" id="intervals"></div></div>
+    <div class="group"><h2>鳴っている音を当てる</h2><div class="chips" id="sizes"></div></div>
+    <div class="group"><h2>練習の制限時間</h2><div class="chips" id="limits"></div>
+      <label class="sec" id="secRow"><span id="secName"></span><input type="number" id="sec" inputmode="numeric" step="1">秒</label><p class="note" id="limitNote"></p></div>
     <div class="group"><h2>練習の音域</h2><div class="chips" id="registers"></div></div>
     <div class="group"><h2>練習の音色</h2><div class="chips" id="timbres"></div></div>
+    <div class="group"><h2>音合わせと和音のゆれ</h2><div class="chips" id="sways"></div><p class="note" id="swayNote"></p></div>
     <button class="plain" id="toStats">記録</button>
     <p class="note">イヤホンがおすすめです。音が出ないときは、消音を解除してください。</p>
     <a class="note" href="privacy.html">プライバシー</a>
@@ -36,6 +40,7 @@
 
   <section id="play" class="view" hidden>
     <header class="bar"><span id="gap"></span><span id="lives" role="img"></span></header>
+    <p class="time" role="timer" hidden><i></i><b></b></p>
     <ol class="steps" id="steps" aria-hidden="true"></ol>
     <svg class="stage" id="stage" viewBox="0 0 320 200" aria-hidden="true"><path class="mid" d="M16 100H304"/><path class="t1" id="t1" d="M24 100H148"/><path class="t2" id="t2" d="M172 100H296"/></svg>
     <p class="say" id="say" role="status" aria-live="polite"></p>
@@ -48,11 +53,23 @@
 
   <section id="tune" class="view" hidden>
     <header class="bar"><span id="tuneName"></span><span id="tuneCount"></span></header>
+    <p class="time" role="timer" hidden><i></i><b></b></p>
     <svg class="dial" id="dial" viewBox="0 0 320 170" aria-hidden="true"><path class="arc" d="M38 90A140 140 0 0 1 282 90"/><path class="zero" d="M160 6V26"/><path class="needle" id="needle" d="M160 150V34"/></svg>
     <p class="say" id="tuneSay" role="status" aria-live="polite"></p>
-    <div class="slide"><button class="plain" id="finer" aria-label="少し低く">−</button><input type="range" id="slider" min="0" max="1000" step="1" aria-label="音の高さ"><button class="plain" id="coarser" aria-label="少し高く">＋</button></div>
+    <p class="moved">始めの高さから <b id="moved">0.0</b> セント</p>
+    <div class="slide"><button class="plain" id="finer" aria-label="0.5セント低く">−<small>0.5</small></button><input type="range" id="slider" min="0" max="1000" step="1" aria-label="音の高さ"><button class="plain" id="coarser" aria-label="0.5セント高く">＋<small>0.5</small></button></div>
     <button class="primary" id="decide">ここで決定</button>
     <p class="note" id="tuneTip"></p>
+    <button class="plain" data-home>やめる</button>
+  </section>
+
+  <section id="chord" class="view" hidden>
+    <header class="bar"><span id="chordName"></span><span id="chordCount"></span></header>
+    <p class="time" role="timer" hidden><i></i><b></b></p>
+    <p class="say" id="chordSay" role="status" aria-live="polite"></p>
+    <div class="keys" id="keys" role="group" aria-label="鍵盤"></div>
+    <button class="primary" id="submit">これで答える</button>
+    <div class="row two"><button class="plain" id="chordAgain">もう一度聞く</button><button class="plain" id="refTone">基準のラを聞く</button></div>
     <button class="plain" data-home>やめる</button>
   </section>
 
@@ -70,7 +87,7 @@
   <section id="stats" class="view" hidden>
     <h1>記録</h1>
     <dl class="nums"><div><dt>自己ベスト</dt><dd id="statBest"></dd></div><div><dt>連続</dt><dd id="statStreak"></dd></div><div><dt>遊んだ回数</dt><dd id="statPlays"></dd></div></dl>
-    <div id="statFull" class="group"><h2>きょうの問題(30日間)</h2><svg class="chart" id="chart" viewBox="0 0 320 160" role="img" aria-label="30日間の記録。上ほど小さな差を聞き分けています"></svg><p class="note" id="chartEmpty">きょうの問題に挑戦すると、ここに記録が並びます。</p><h2>音を合わせる(自己ベスト)</h2><dl class="list" id="tuneBest"></dl></div>
+    <div id="statFull" class="group"><h2>きょうの問題(30日間)</h2><svg class="chart" id="chart" viewBox="0 0 320 160" role="img" aria-label="30日間の記録。上ほど小さな差を聞き分けています"></svg><p class="note" id="chartEmpty">きょうの問題に挑戦すると、ここに記録が並びます。</p><h2>音を合わせる(自己ベスト)</h2><dl class="list" id="tuneBest"></dl><h2>鳴っている音を当てる(自己ベスト)</h2><dl class="list" id="chordBest"></dl></div>
     <button class="plain" data-home>ホームへ</button>
   </section>
 
