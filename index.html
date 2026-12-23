@@ -15,7 +15,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-1024.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=e55a0e937f">
+<link rel="stylesheet" href="style.css?v=aed7b823ca">
 </head>
 <body>
 <main>
@@ -68,7 +68,7 @@
     <header class="bar"><span id="chordName"></span><span id="chordCount"></span></header>
     <p class="time" role="timer" hidden><i></i><b></b></p>
     <p class="say" id="chordSay" role="status" aria-live="polite"></p>
-    <div class="keys" id="keys" role="group" aria-label="鍵盤"></div>
+    <div class="board" role="group" aria-label="鍵盤(2オクターブ)"><p class="note">高いほう</p><div class="keys" id="keysHigh"></div><p class="note">低いほう</p><div class="keys" id="keysLow"></div></div>
     <button class="primary" id="submit">これで答える</button>
     <div class="row two"><button class="plain" id="chordAgain">もう一度聞く</button><button class="plain" id="refTone">基準のラを聞く</button></div>
     <button class="plain" data-home>やめる</button>
@@ -93,6 +93,6 @@
   </section>
 
 </main>
-<script type="module" src="app.js?v=fd5e113b9f"></script>
+<script type="module" src="app.js?v=cd0cdad1a4"></script>
 </body>
 </html>
